@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/app/">
+    <Project Path="app/Lockpick.csproj" />
+  </Folder>
+  <Folder Name="/core/">
+    <Project Path="core/Lockpick.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests-cs/">
+    <Project Path="tests-cs/Lockpick.Tests.csproj" />
+  </Folder>
+</Solution>

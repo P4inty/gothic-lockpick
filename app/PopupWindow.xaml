@@ -1,0 +1,66 @@
+<Window x:Class="Lockpick.PopupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Executing"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        WindowStartupLocation="Manual"
+        Left="-32000" Top="-32000"
+        Background="{StaticResource PopupBg}">
+    <Border Width="340" Padding="24,26,24,26">
+        <Grid>
+            <!-- Countdown -->
+            <StackPanel x:Name="ViewCountdown" HorizontalAlignment="Center">
+                <TextBlock Text="Focus the game" FontFamily="{StaticResource FontImFellSC}"
+                           FontSize="15" Foreground="{StaticResource AccentBright}"
+                           HorizontalAlignment="Center" />
+                <TextBlock x:Name="CdDigit" Text="3" FontFamily="{StaticResource FontImFellSC}"
+                           FontSize="78" Foreground="{StaticResource Headline}"
+                           HorizontalAlignment="Center" Margin="0,12,0,6">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#d8564a" BlurRadius="26" ShadowDepth="0" Opacity="0.5" />
+                    </TextBlock.Effect>
+                </TextBlock>
+                <TextBlock Text="switch to the lock, then hold" FontFamily="{StaticResource FontMono}"
+                           FontSize="11" Foreground="{StaticResource Faint}" HorizontalAlignment="Center" />
+            </StackPanel>
+
+            <!-- Executing -->
+            <StackPanel x:Name="ViewExec" Visibility="Collapsed">
+                <TextBlock FontFamily="{StaticResource FontImFell}" FontSize="36"
+                           Foreground="{StaticResource Headline}" HorizontalAlignment="Center">
+                    <Run Text="Step " /><Run x:Name="ExStep" Text="0" /><Run Text=" " /><Run x:Name="ExTotal"
+                         Text="/ 0" Foreground="#d8564a" />
+                </TextBlock>
+                <Border x:Name="ExTrack" Height="8" Background="#231b1d" BorderBrush="#322729"
+                        BorderThickness="1" CornerRadius="5" Margin="0,18,0,12">
+                    <Grid>
+                        <Border x:Name="ExFill" HorizontalAlignment="Left" Width="0"
+                                Background="{StaticResource ProgressFill}" />
+                    </Grid>
+                </Border>
+                <TextBlock Text="ESC to abort" FontFamily="{StaticResource FontMono}"
+                           FontSize="11" Foreground="{StaticResource Faint}" HorizontalAlignment="Center" />
+            </StackPanel>
+
+            <!-- Aborted -->
+            <StackPanel x:Name="ViewAborted" Visibility="Collapsed">
+                <TextBlock Text="Aborted" FontFamily="{StaticResource FontImFell}" FontSize="34"
+                           Foreground="{StaticResource Amber}" HorizontalAlignment="Center" />
+                <Border Height="8" Background="#231b1d" BorderBrush="#322729" BorderThickness="1"
+                        CornerRadius="5" Margin="0,18,0,12" Opacity="0.55">
+                    <Grid>
+                        <Border x:Name="AbFill" HorizontalAlignment="Left" Width="0" Background="#5e5052" />
+                    </Grid>
+                </Border>
+                <TextBlock x:Name="AbHint" Text="stopped at step 0 / 0"
+                           FontFamily="{StaticResource FontMono}" FontSize="11"
+                           Foreground="{StaticResource Faint}" HorizontalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
